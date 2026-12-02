@@ -3,6 +3,9 @@
   "WorkspaceRootPath": "\\\\Mac\\Home\\Downloads\\Pl3-Project\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{D12EC702-1392-403A-AFC5-962C198A1850}|\\\\Mac\\Home\\Downloads\\Pl3-Project{4EFA7BFD-9C72-488A-B1F9-162238F28509}|\\\\Mac\\Home\\Downloads\\Pl3-Project\\dictionary.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{5A57B363-CB20-40D3-B4EE-62A61D8ACA0D}|Pl3-Project.fsproj|\\\\mac\\home\\downloads\\pl3-project\\program.fs||{8A5AA6CF-46E3-4520-A70A-7393D15233E9}"
     }
   ],
@@ -18,12 +21,26 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "dictionary.json",
+              "DocumentMoniker": "\\\\Mac\\Home\\Downloads\\Pl3-Project\\dictionary.json",
+              "RelativeDocumentMoniker": "dictionary.json",
+              "ToolTip": "\\\\Mac\\Home\\Downloads\\Pl3-Project\\dictionary.json",
+              "RelativeToolTip": "dictionary.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-12-02T08:04:49.718Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "Program.fs",
               "DocumentMoniker": "\\\\Mac\\Home\\Downloads\\Pl3-Project\\Program.fs",
               "RelativeDocumentMoniker": "Program.fs",
               "ToolTip": "\\\\Mac\\Home\\Downloads\\Pl3-Project\\Program.fs",
               "RelativeToolTip": "Program.fs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB0AAAArAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
               "WhenOpened": "2026-12-02T07:38:27.915Z",
               "EditorCaption": "",
