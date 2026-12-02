@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "\\\\Mac\\Home\\Downloads\\Pl3-Project\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{5A57B363-CB20-40D3-B4EE-62A61D8ACA0D}|Pl3-Project.fsproj|\\\\mac\\home\\downloads\\pl3-project\\program.fs||{8A5AA6CF-46E3-4520-A70A-7393D15233E9}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.fs",
+              "DocumentMoniker": "\\\\Mac\\Home\\Downloads\\Pl3-Project\\Program.fs",
+              "RelativeDocumentMoniker": "Program.fs",
+              "ToolTip": "\\\\Mac\\Home\\Downloads\\Pl3-Project\\Program.fs",
+              "RelativeToolTip": "Program.fs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-12-02T07:38:27.915Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
