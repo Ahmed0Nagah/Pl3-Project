@@ -7,11 +7,13 @@ open System.Windows.Forms
 open Types
 
 /// Creates a standard styled button for toolbar and action panels.
-let private makeButton (text: string) (width: int) (tabIndex: int) =
+let private makeButton (text: string) (minWidth: int) (tabIndex: int) =
     let btn = new Button()
     btn.Text <- text
-    btn.Width <- width
-    btn.Height <- 32
+    btn.AutoSize <- true
+    btn.AutoSizeMode <- AutoSizeMode.GrowAndShrink
+    btn.MinimumSize <- Size(minWidth, 32)
+    btn.Padding <- Padding(10, 4, 10, 4)
     btn.TabIndex <- tabIndex
     btn.Margin <- Padding(0, 0, 6, 0)
     btn.UseVisualStyleBackColor <- true
@@ -31,12 +33,14 @@ let createMainForm () : Form =
 
     // Main window configuration.
     let form = new Form()
+    form.SuspendLayout()
     form.Text <- "Digital Dictionary"
+    form.AutoScaleDimensions <- SizeF(96.0f, 96.0f)
+    form.AutoScaleMode <- AutoScaleMode.Dpi
     form.Size <- Size(940, 620)
     form.MinimumSize <- Size(760, 500)
     form.StartPosition <- FormStartPosition.CenterScreen
     form.Font <- new Font("Segoe UI", 10.0f)
-    form.AutoScaleMode <- AutoScaleMode.Font
 
     // Root layout: top toolbar, center workspace (grid + editor), bottom status bar.
     let rootLayout = new TableLayoutPanel()
@@ -55,6 +59,7 @@ let createMainForm () : Form =
     let topBar = new TableLayoutPanel()
     topBar.Dock <- DockStyle.Fill
     topBar.AutoSize <- true
+    topBar.AutoSizeMode <- AutoSizeMode.GrowAndShrink
     topBar.Margin <- Padding(0, 0, 0, 10)
     topBar.TabIndex <- 0
     topBar.ColumnCount <- 6
@@ -65,6 +70,7 @@ let createMainForm () : Form =
     topBar.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize)) |> ignore
     topBar.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize)) |> ignore
     topBar.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize)) |> ignore
+    topBar.RowStyles.Add(new RowStyle(SizeType.AutoSize)) |> ignore
 
     let searchLabel = new Label()
     searchLabel.Text <- "Search:"
@@ -74,16 +80,20 @@ let createMainForm () : Form =
     searchLabel.TabStop <- false
 
     let searchBox = new TextBox()
-    searchBox.Dock <- DockStyle.Fill
+    searchBox.Anchor <- AnchorStyles.Left ||| AnchorStyles.Right
     searchBox.PlaceholderText <- "Enter a word or keyword..."
     searchBox.Margin <- Padding(0, 3, 8, 3)
     searchBox.TabIndex <- 0
 
     let searchButton = makeButton "Search" 90 1
+    searchButton.Anchor <- AnchorStyles.Left
     let clearButton = makeButton "Clear / Show All" 135 2
+    clearButton.Anchor <- AnchorStyles.Left
     let loadButton = makeButton "Load..." 90 3
+    loadButton.Anchor <- AnchorStyles.Left
     loadButton.Margin <- Padding(14, 0, 6, 0)
     let saveButton = makeButton "Save..." 90 4
+    saveButton.Anchor <- AnchorStyles.Left
     saveButton.Margin <- Padding(0)
 
     topBar.Controls.Add(searchLabel, 0, 0)
@@ -187,6 +197,7 @@ let createMainForm () : Form =
     let actionPanel = new TableLayoutPanel()
     actionPanel.Dock <- DockStyle.Fill
     actionPanel.AutoSize <- true
+    actionPanel.AutoSizeMode <- AutoSizeMode.GrowAndShrink
     actionPanel.Margin <- Padding(0)
     actionPanel.TabIndex <- 2
     actionPanel.ColumnCount <- 3
@@ -194,17 +205,21 @@ let createMainForm () : Form =
     actionPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33f)) |> ignore
     actionPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33f)) |> ignore
     actionPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.34f)) |> ignore
+    actionPanel.RowStyles.Add(new RowStyle(SizeType.AutoSize)) |> ignore
 
-    let addButton = makeButton "Add" 90 0
+    let addButton = makeButton "Add" 0 0
     addButton.Dock <- DockStyle.Fill
+    addButton.Padding <- Padding(6, 4, 6, 4)
     addButton.Margin <- Padding(0, 0, 6, 0)
 
-    let updateButton = makeButton "Update" 90 1
+    let updateButton = makeButton "Update" 0 1
     updateButton.Dock <- DockStyle.Fill
+    updateButton.Padding <- Padding(6, 4, 6, 4)
     updateButton.Margin <- Padding(0, 0, 6, 0)
 
-    let deleteButton = makeButton "Delete" 90 2
+    let deleteButton = makeButton "Delete" 0 2
     deleteButton.Dock <- DockStyle.Fill
+    deleteButton.Padding <- Padding(6, 4, 6, 4)
     deleteButton.Margin <- Padding(0)
 
     actionPanel.Controls.Add(addButton, 0, 0)
@@ -225,10 +240,11 @@ let createMainForm () : Form =
     // Bottom status bar: feedback label for startup, counts, and operations
     // -------------------------------------------------------------------------
     let statusLabel = new Label()
+    statusLabel.AutoSize <- true
     statusLabel.Dock <- DockStyle.Fill
-    statusLabel.Height <- 28
+    statusLabel.MinimumSize <- Size(0, 28)
     statusLabel.Margin <- Padding(0, 10, 0, 0)
-    statusLabel.Padding <- Padding(8, 0, 8, 0)
+    statusLabel.Padding <- Padding(8, 5, 8, 5)
     statusLabel.BackColor <- SystemColors.ControlLight
     statusLabel.BorderStyle <- BorderStyle.FixedSingle
     statusLabel.TextAlign <- ContentAlignment.MiddleLeft
@@ -239,6 +255,8 @@ let createMainForm () : Form =
     rootLayout.Controls.Add(contentLayout, 0, 1)
     rootLayout.Controls.Add(statusLabel, 0, 2)
     form.Controls.Add(rootLayout)
+    form.ResumeLayout(false)
+    form.PerformLayout()
 
     // -------------------------------------------------------------------------
     // UI helper functions (never mutate Map; only replace dictionary.Value)
